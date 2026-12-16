@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อ | ณัฐภัทร มูลผล</title>
+  <meta name="description" content="ฟอร์มติดต่อ ณัฐภัทร มูลผล">
+
+  <!-- ฟอนต์ IBM Plex Sans Thai จาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== ส่วนหัวและเมนูนำทาง ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">เฟรม<span class="brand-dot" aria-hidden="true"></span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="เมนูหลัก">
+        <a href="index.html">ประวัติส่วนตัว</a>
+        <a href="contact.html" class="active" aria-current="page">ติดต่อ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section contact-page">
+      <div class="container contact-layout">
+
+        <!-- คอลัมน์ซ้าย: คำอธิบาย -->
+        <div class="contact-intro">
+          <h1 class="page-title">ติดต่อผม</h1>
+          <p>
+            มีคำถาม อยากชวนทำโปรเจกต์ หรืออยากคุยเรื่องเว็บและ AI
+            กรอกฟอร์มนี้ได้เลยครับ
+          </p>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">อีเมล</span>
+              <a href="mailto:Nattapatmoonpon@gmail.com">Nattapatmoonpon@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-label">เบอร์โทร</span>
+              <a href="tel:0917950580">091-795-0580</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- คอลัมน์ขวา: ฟอร์มติดต่อ
+             ใส่ novalidate เพื่อปิดการตรวจของเบราว์เซอร์ ให้ JavaScript เป็นตัวตรวจเอง -->
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">ชื่อ <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" placeholder="ชื่อของคุณ" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="email">อีเมล <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="subject">หัวข้อ <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="subject" name="subject" placeholder="เรื่องที่ต้องการติดต่อ">
+          </div>
+
+          <div class="field">
+            <label for="message">ข้อความ <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" placeholder="พิมพ์ข้อความของคุณที่นี่"></textarea>
+          </div>
+
+          <p class="form-note">ช่องที่มี <span class="req">*</span> ต้องกรอกให้ครบ</p>
+
+          <button type="submit" class="btn btn-primary btn-block">ส่งข้อความ</button>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> ณัฐภัทร มูลผล</p>
+    </div>
+  </footer>
+
+  <!-- script.js ใช้ร่วมกันทุกหน้า, contact.js ใช้ตรวจสอบฟอร์ม -->
+  <script src="js/script.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

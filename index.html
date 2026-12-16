@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ณัฐภัทร มูลผล | ประวัติส่วนตัว</title>
+  <meta name="description" content="ประวัติส่วนตัวของ ณัฐภัทร มูลผล (เฟรม) นักศึกษาสาขาวิทยาการคอมพิวเตอร์ RMUTT">
+
+  <!-- ฟอนต์ IBM Plex Sans Thai จาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ไฟล์ CSS หลักของเว็บ -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== ส่วนหัวและเมนูนำทาง ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">เฟรม<span class="brand-dot" aria-hidden="true"></span></a>
+
+      <!-- ปุ่มเปิด/ปิดเมนู (แสดงเฉพาะจอเล็ก) -->
+      <button class="nav-toggle" id="navToggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="active" aria-current="page">ประวัติส่วนตัว</a>
+        <a href="contact.html">ติดต่อ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero: ชื่ออยู่ในกรอบโฟกัสแบบช่องมองภาพกล้อง ===== -->
+    <section class="hero">
+      <div class="container">
+        <div class="viewfinder">
+          <!-- มุมทั้ง 4 ของกรอบโฟกัส -->
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <p class="hero-hello">สวัสดีครับ ผมชื่อ</p>
+          <h1 class="hero-name">ณัฐภัทร<br>มูลผล</h1>
+          <p class="hero-role">นักศึกษาวิทยาการคอมพิวเตอร์ ที่สนใจ Web Development และ AI</p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="contact.html" class="btn btn-primary">ส่งข้อความหาผม</a>
+          <a href="#about" class="btn btn-ghost">อ่านประวัติ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== เกี่ยวกับฉัน ===== -->
+    <section class="section" id="about">
+      <div class="container row">
+        <h2 class="row-title">เกี่ยวกับฉัน</h2>
+        <div class="row-body">
+          <p class="lead">
+            นักศึกษาสาขาวิทยาการคอมพิวเตอร์ ที่มีความสนใจด้านเทคโนโลยี การพัฒนาเว็บไซต์
+            การเขียนโปรแกรม และปัญญาประดิษฐ์ ชอบเรียนรู้สิ่งใหม่ ๆ และนำความรู้มาประยุกต์ใช้
+            ในการพัฒนาระบบเพื่อแก้ไขปัญหาในชีวิตจริง
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ข้อมูลส่วนตัว ===== -->
+    <section class="section">
+      <div class="container row">
+        <h2 class="row-title">ข้อมูลส่วนตัว</h2>
+        <div class="row-body">
+          <dl class="info-list">
+            <div><dt>ชื่อ-นามสกุล</dt><dd>ณัฐภัทร มูลผล</dd></div>
+            <div><dt>ชื่อเล่น</dt><dd>เฟรม</dd></div>
+            <!-- อายุจะถูกคำนวณอัตโนมัติด้วย JavaScript จากวันเกิด -->
+            <div><dt>อายุ</dt><dd><span id="age">21</span> ปี</dd></div>
+            <div><dt>วันเกิด</dt><dd>16 กุมภาพันธ์ 2548</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== การศึกษา ===== -->
+    <section class="section">
+      <div class="container row">
+        <h2 class="row-title">การศึกษา</h2>
+        <div class="row-body">
+          <div class="edu">
+            <h3>มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)</h3>
+            <p>สาขาวิทยาการคอมพิวเตอร์ (Computer Science)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ทักษะ ===== -->
+    <section class="section">
+      <div class="container row">
+        <h2 class="row-title">ทักษะ</h2>
+        <div class="row-body">
+          <ul class="skill-groups">
+            <li>
+              <h3>Programming และ Web Development</h3>
+              <ul class="tags">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li>
+              </ul>
+            </li>
+            <li>
+              <h3>ฐานข้อมูล</h3>
+              <ul class="tags">
+                <li>MySQL</li><li>การจัดการฐานข้อมูล</li>
+              </ul>
+            </li>
+            <li>
+              <h3>ด้านอื่น ๆ</h3>
+              <ul class="tags">
+                <li>Data Analysis</li><li>AI Tools</li><li>Cybersecurity เบื้องต้น</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== งานอดิเรก ===== -->
+    <section class="section">
+      <div class="container row">
+        <h2 class="row-title">งานอดิเรก</h2>
+        <div class="row-body">
+          <ul class="hobbies">
+            <li>ถ่ายภาพ</li>
+            <li>เล่นกีฬา</li>
+            <li>ฟังเพลง</li>
+            <li>เล่นดนตรี</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ช่องทางติดต่อ ===== -->
+    <section class="section">
+      <div class="container row">
+        <h2 class="row-title">ช่องทางติดต่อ</h2>
+        <div class="row-body">
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">อีเมล</span>
+              <a href="mailto:Nattapatmoonpon@gmail.com">Nattapatmoonpon@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-label">เบอร์โทร</span>
+              <a href="tel:0917950580">091-795-0580</a>
+            </li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">ไปที่ฟอร์มติดต่อ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ส่วนท้าย ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> ณัฐภัทร มูลผล</p>
+    </div>
+  </footer>
+
+  <!-- ไฟล์ JavaScript ที่ใช้ร่วมกันทุกหน้า -->
+  <script src="js/script.js"></script>
+</body>
+</html>
