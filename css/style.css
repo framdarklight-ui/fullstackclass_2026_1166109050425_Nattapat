@@ -1,0 +1,580 @@
+/* ==========================================================
+   style.css : สไตล์ของเว็บประวัติส่วนตัว (Dark Theme)
+   ========================================================== */
+
+/* ----- 1) ตัวแปรสี ฟอนต์ และขนาด (แก้ที่นี่ที่เดียว เปลี่ยนได้ทั้งเว็บ) ----- */
+:root {
+  --bg: #000000;          /* พื้นหลังหลัก: ดำ */
+  --surface: #17171a;     /* พื้นผิวรอง: เทาเข้ม (ช่องกรอก, ป้ายทักษะ) */
+  --line: #2b2b30;        /* เส้นแบ่ง */
+  --text: #f3f3f5;        /* ตัวอักษรหลัก: ขาว */
+  --muted: #9d9da6;       /* ตัวอักษรรอง: เทา */
+  --accent: #7d74ff;      /* สีเน้น: น้ำเงินอมม่วง */
+  --accent-soft: rgba(125, 116, 255, 0.14);
+  --danger: #ff6b6b;      /* สีแจ้งข้อผิดพลาด */
+
+  --font: 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
+  --container: 1040px;
+  --radius: 10px;
+}
+
+/* ----- 2) รีเซ็ตพื้นฐาน ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.75;     /* ภาษาไทยมีสระบน-ล่าง จึงเว้นบรรทัดมากกว่าปกติ */
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* เส้นโฟกัสสำหรับผู้ใช้คีย์บอร์ด */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ----- 3) ส่วนหัวและเมนู ----- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* จุดสีม่วงหลังชื่อ เหมือนไฟสถานะกล้อง */
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+/* หน้าที่กำลังเปิดอยู่ */
+.site-nav a.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* ปุ่มเมนู (ซ่อนไว้บนจอใหญ่) */
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--text);
+  transition: transform 0.25s;
+}
+
+/* เปลี่ยนเส้นสองเส้นเป็นรูปกากบาทเมื่อเปิดเมนู */
+.nav-toggle.open span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.nav-toggle.open span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* ----- 4) Hero : ชื่ออยู่ในกรอบโฟกัสแบบช่องมองภาพกล้อง ----- */
+.hero {
+  padding: 96px 0 80px;
+}
+
+.viewfinder {
+  position: relative;
+  padding: 56px 48px;
+  max-width: 720px;
+}
+
+/* มุมกรอบโฟกัส สร้างจากเส้นขอบ 2 ด้าน */
+.corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+  animation: focus-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.corner.tl { top: 0;    left: 0;  border-top-width: 2px;    border-left-width: 2px;  --dx: -28px; --dy: -28px; }
+.corner.tr { top: 0;    right: 0; border-top-width: 2px;    border-right-width: 2px; --dx: 28px;  --dy: -28px; }
+.corner.bl { bottom: 0; left: 0;  border-bottom-width: 2px; border-left-width: 2px;  --dx: -28px; --dy: 28px; }
+.corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; --dx: 28px;  --dy: 28px; }
+
+/* แอนิเมชันตอนโหลดหน้า: มุมทั้ง 4 หุบเข้าหาชื่อ เหมือนกล้องกำลังโฟกัส */
+@keyframes focus-in {
+  0%   { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+  60%  { opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+.hero-hello {
+  color: var(--muted);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.hero-name {
+  font-size: clamp(48px, 9vw, 96px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.hero-role {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 34em;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+  padding-left: 48px;
+}
+
+/* ----- 5) ปุ่ม ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #6a60f5;
+}
+
+.btn-ghost {
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--muted);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ----- 6) Section แบบสองคอลัมน์: หัวข้อซ้าย เนื้อหาขวา ----- */
+.section {
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+}
+
+.row-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.row-body {
+  max-width: 640px;
+}
+
+.lead {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.85;
+}
+
+/* ข้อมูลส่วนตัว */
+.info-list div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-list div:first-child {
+  padding-top: 0;
+}
+
+.info-list dt {
+  color: var(--muted);
+}
+
+/* การศึกษา */
+.edu h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.edu p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ทักษะ */
+.skill-groups > li + li {
+  margin-top: 28px;
+}
+
+.skill-groups h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 15px;
+}
+
+/* งานอดิเรก */
+.hobbies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-size: 20px;
+  font-weight: 300;
+}
+
+/* ช่องทางติดต่อ */
+.contact-list {
+  margin-bottom: 28px;
+}
+
+.contact-list li {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  padding: 10px 0;
+}
+
+.contact-label {
+  color: var(--muted);
+}
+
+.contact-list a {
+  text-decoration: none;
+  word-break: break-all;
+  border-bottom: 1px solid var(--accent);
+  justify-self: start;
+}
+
+.contact-list a:hover {
+  color: var(--accent);
+}
+
+/* ----- 7) หน้าติดต่อ ----- */
+/* หน้านี้ไม่ต้องมีเส้นด้านบน และเว้นระยะมากขึ้น */
+.section.contact-page {
+  border-top: none;
+  padding: 80px 0 96px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.page-title {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.contact-intro > p {
+  color: var(--muted);
+  max-width: 28em;
+  margin-bottom: 32px;
+}
+
+.contact-intro .contact-list li {
+  grid-template-columns: 90px 1fr;
+}
+
+/* ฟอร์ม */
+.contact-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px;
+}
+
+.field {
+  margin-bottom: 22px;
+}
+
+.field label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.req {
+  color: var(--accent);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 16px;   /* 16px ขึ้นไป กัน iPhone ซูมหน้าจอตอนแตะช่องกรอก */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #5f5f68;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ช่องที่กรอกไม่ถูกต้อง (JavaScript เป็นคนใส่ class นี้) */
+.field .is-invalid {
+  border-color: var(--danger);
+}
+
+.form-note {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* ----- 8) ส่วนท้าย ----- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ==========================================================
+   9) Responsive : ปรับการแสดงผลตามขนาดหน้าจอ
+   ========================================================== */
+
+/* Tablet (กว้างไม่เกิน 900px) */
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* Mobile (กว้างไม่เกิน 640px) */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  /* แสดงปุ่มเมนู และซ่อนเมนูไว้จนกว่าจะกด */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 24px 16px;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav a.active {
+    border-bottom-color: var(--line);
+    color: var(--accent);
+  }
+
+  .hero {
+    padding: 56px 0 48px;
+  }
+
+  .viewfinder {
+    padding: 36px 24px;
+  }
+
+  .corner {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-actions {
+    padding-left: 0;
+    flex-direction: column;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .lead,
+  .hobbies {
+    font-size: 18px;
+  }
+
+  .info-list div,
+  .contact-list li,
+  .contact-intro .contact-list li {
+    grid-template-columns: 100px 1fr;
+  }
+
+  .contact-form {
+    padding: 24px 20px;
+  }
+
+  .section.contact-page {
+    padding: 48px 0 64px;
+  }
+}
+
+/* ปิดแอนิเมชันสำหรับผู้ที่ตั้งค่าลดการเคลื่อนไหวไว้ในเครื่อง */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .corner {
+    animation: none;
+  }
+}
